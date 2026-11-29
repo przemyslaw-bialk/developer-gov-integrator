@@ -1,5 +1,7 @@
+import { updateApartmentAction } from "@/actions/apartment.actions";
 import { ApartmentFormData } from "@/schemas/apartment.schema";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 type Props = {
   apartment: ApartmentFormData;
@@ -9,8 +11,14 @@ type Props = {
 const EditApartmentForm = ({ apartment, setShowModal }: Props) => {
   const { register, handleSubmit } = useForm<ApartmentFormData>();
 
-  const onSubmit = (data: ApartmentFormData) => {
-    console.log(data);
+  const onSubmit = async (data: ApartmentFormData) => {
+    const result = await updateApartmentAction(data);
+
+    if (result.success) {
+      toast.success("uaktulaniono!");
+    } else {
+      toast.error("błąd formularza!");
+    }
   };
 
   return (

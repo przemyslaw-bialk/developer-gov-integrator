@@ -1,3 +1,4 @@
+import dbConnect from "@/lib/server";
 import connectDB from "@/lib/server";
 import Apartment from "@/models/Apartment";
 import { ApartmentFormData } from "@/schemas/apartment.schema";
@@ -24,4 +25,20 @@ export const getInvestmentApartments = async (investmentId: string) => {
     _id: apartment._id.toString(),
     investmentId: apartment.investmentId.toString(),
   }));
+};
+
+export const updateApartment = async (data: ApartmentDataWithUserId) => {
+  await dbConnect();
+
+  const { _id, createdBy, ...updateData } = data;
+
+  const updatedApartment = await Apartment.findOneAndUpdate(
+    { _id, createdBy },
+    { $set: updateData },
+    {
+      returnDocument: "after",
+    },
+  );
+
+  return updatedApartment;
 };
