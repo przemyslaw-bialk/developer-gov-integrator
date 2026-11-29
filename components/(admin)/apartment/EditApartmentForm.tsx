@@ -1,4 +1,5 @@
 import { ApartmentFormData } from "@/schemas/apartment.schema";
+import { useForm } from "react-hook-form";
 
 type Props = {
   apartment: ApartmentFormData;
@@ -6,10 +7,41 @@ type Props = {
 };
 
 const EditApartmentForm = ({ apartment, setShowModal }: Props) => {
-  console.log(apartment);
+  const { register, handleSubmit } = useForm<ApartmentFormData>();
+
+  const onSubmit = (data: ApartmentFormData) => {
+    console.log(data);
+  };
+
   return (
     <div className="w-full max-w-3xl md:max-h-1/2 fixed inset-0 z-50 bg-red-300 m-auto">
       <button onClick={() => setShowModal(false)}>close</button>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <input
+          {...register("apartmentNumber")}
+          defaultValue={apartment.apartmentNumber}
+        />
+        <input
+          {...register("priceOfApartment")}
+          defaultValue={apartment.priceOfApartment}
+        />
+        <input
+          {...register("pricePerMeterSquare")}
+          defaultValue={apartment.pricePerMeterSquare}
+        />
+        <select {...register("status")} defaultValue={apartment.status}>
+          <option value="AVAILABLE">Dostępne</option>
+          <option value="RESERVED">Zarezerowane</option>
+          <option value="SOLD">Sprzedane</option>
+        </select>
+        <input
+          {...register("investmentId")}
+          defaultValue={apartment.investmentId}
+          hidden
+        />
+        <input {...register("_id")} defaultValue={apartment._id} hidden />
+        <button type="submit">aktualizuj</button>
+      </form>
     </div>
   );
 };
