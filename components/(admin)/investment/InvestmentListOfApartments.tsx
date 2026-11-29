@@ -2,24 +2,30 @@
 import { ApartmentFormData } from "@/schemas/apartment.schema";
 import { useState } from "react";
 import ApartmentStatusFilter from "../apartment/ApartmentStatusFilter";
+import EditApartmentForm from "../apartment/EditApartmentForm";
 
 type Props = {
   apartments: ApartmentFormData[];
 };
-
+const statusLabels = {
+  AVAILABLE: "Dostępne",
+  RESERVED: "Zarezerwowane",
+  SOLD: "Sprzedane",
+};
 const InvestmentListOfApartments = ({ apartments }: Props) => {
-  const statusLabels = {
-    AVAILABLE: "Dostępne",
-    RESERVED: "Zarezerwowane",
-    SOLD: "Sprzedane",
-  };
-
   const [filter, setFilter] = useState("ALL");
+  const [showModal, setShowModal] = useState(false);
+  const [apartment, setApartment] = useState<ApartmentFormData | null>(null);
 
   const filteredApartments =
     filter === "ALL"
       ? apartments
       : apartments.filter((a) => a.status === filter);
+
+  const handleClick = (apartment: ApartmentFormData) => {
+    setShowModal(!showModal);
+    setApartment(apartment);
+  };
 
   return (
     <>
@@ -38,6 +44,7 @@ const InvestmentListOfApartments = ({ apartments }: Props) => {
                 Cena za m²:{" "}
                 {apartment.pricePerMeterSquare.toLocaleString("pl-PL")} zł
               </p>
+              <button onClick={() => handleClick(apartment)}>edytuj</button>
             </div>
 
             <div className="flex flex-wrap items-center gap-6">
@@ -62,6 +69,12 @@ const InvestmentListOfApartments = ({ apartments }: Props) => {
             </div>
           </div>
         ))}
+        {showModal && apartment && (
+          <EditApartmentForm
+            apartment={apartment}
+            setShowModal={setShowModal}
+          />
+        )}
       </div>
     </>
   );

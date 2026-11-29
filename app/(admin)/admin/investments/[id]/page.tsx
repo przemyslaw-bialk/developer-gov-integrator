@@ -33,7 +33,7 @@ const InvestmentPage = async ({ params }: Props) => {
         <div className="border-b border-border p-6">
           <h2 className="font-medium text-text">Mieszkania</h2>
           <p className="mt-1 text-sm text-muted">
-            Lista lokali przypisanych do inwestycji.
+            Lista lokali przypisanych do inwestycji {investment.name}
           </p>
         </div>
 
