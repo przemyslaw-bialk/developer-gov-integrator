@@ -5,8 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { TfiLayoutLineSolid } from "react-icons/tfi";
-import { AiOutlineClose } from "react-icons/ai";
 import SectionSubtittle from "@/components/ui/SectionSubtittle";
+import EditApartmentButtons from "./EditApartmentButtons";
+import EditApartmentCloseButton from "./EditApartmentCloseButton";
 
 type Props = {
   apartment: ApartmentFormData;
@@ -39,12 +40,7 @@ const EditApartmentForm = ({ apartment, setShowModal }: Props) => {
           <SectionSubtittle>
             Zaktualizuj dane mieszkania w tej inwestycji.
           </SectionSubtittle>
-          <button
-            onClick={() => setShowModal(false)}
-            className="absolute right-0 top-0 rounded-lg p-2 text-muted hover:bg-surface-secondary hover:text-text transition-colors cursor-pointer"
-          >
-            <AiOutlineClose className="text-2xl" />
-          </button>
+          <EditApartmentCloseButton setShowModal={setShowModal} />
         </div>
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
@@ -123,30 +119,14 @@ const EditApartmentForm = ({ apartment, setShowModal }: Props) => {
               </p>
             </div>
           </div>
-
+          {/* ----------------HIDDEN INPUTS------------- */}
           <input
             {...register("investmentId")}
             defaultValue={apartment.investmentId}
             hidden
           />
-
           <input {...register("_id")} defaultValue={apartment._id} hidden />
-          <div className="mt-8 border-t border-border pt-6 flex justify-end ">
-            <div className="flex justify-center items-center gap-6">
-              <button
-                onClick={() => setShowModal(false)}
-                className="bg-surface border py-1 px-6 rounded-sm cursor-pointer"
-              >
-                Anuluj
-              </button>
-              <button
-                type="submit"
-                className="rounded-sm bg-primary hover:bg-primary-hover text-secondary py-2 px-6 cursor-pointer"
-              >
-                Zapisz zmiany
-              </button>
-            </div>
-          </div>
+          <EditApartmentButtons setShowModal={setShowModal} />
         </form>
       </div>
     </div>

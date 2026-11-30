@@ -44,7 +44,12 @@ const InvestmentListOfApartments = ({ apartments }: Props) => {
                 Cena za m²:{" "}
                 {apartment.pricePerMeterSquare.toLocaleString("pl-PL")} zł
               </p>
-              <button onClick={() => handleClick(apartment)}>edytuj</button>
+              <button
+                onClick={() => handleClick(apartment)}
+                className="px-4 py-1 mt-4 border rounded-sm bg-primary text-secondary hover:bg-primary-hover cursor-pointer  text-sm"
+              >
+                edytuj
+              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-6">
