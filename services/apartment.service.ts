@@ -42,3 +42,9 @@ export const updateApartment = async (data: ApartmentDataWithUserId) => {
 
   return updatedApartment;
 };
+
+export const getUserAparmtents = async (id: string) => {
+  const userApartments = await Apartment.find({ createdBy: id });
+
+  return userApartments;
+};

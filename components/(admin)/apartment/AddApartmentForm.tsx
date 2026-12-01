@@ -26,6 +26,7 @@ const AddApartmentForm = ({ investments }: Props) => {
   } = useForm({ resolver: zodResolver(ApartmentSchema) });
 
   const onSubmit = async (data: ApartmentFormData) => {
+    console.log("co jest!");
     const result = await addApartmentAction(data);
 
     if (result.success) {
@@ -39,7 +40,7 @@ const AddApartmentForm = ({ investments }: Props) => {
   return (
     <div className="w-full mt-6">
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, (errors) => console.log(errors))}
         className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8"
       >
         <div className="border-b border-border pb-4">
@@ -48,7 +49,6 @@ const AddApartmentForm = ({ investments }: Props) => {
             Informacje podstawowe i ceny mieszkania.
           </p>
         </div>
-
         <div className="flex flex-col gap-2">
           <label
             htmlFor="apartmentNumber"
