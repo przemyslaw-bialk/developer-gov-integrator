@@ -1,11 +1,13 @@
-import AdminSidebar from "@/components/(admin)/sidebar/AdminSidebar";
+import { Suspense } from "react";
+import Spinner from "@/components/ui/Spinner";
+import AdminContent from "./AdminContent";
 
-const AdminPage = () => {
+const ApartmentsPage = () => {
   return (
-    <>
-      <AdminSidebar />
-    </>
+    <Suspense fallback={<Spinner />}>
+      <AdminContent />
+    </Suspense>
   );
 };
 
-export default AdminPage;
+export default ApartmentsPage;
