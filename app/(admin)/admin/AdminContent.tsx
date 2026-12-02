@@ -16,7 +16,6 @@ const AdminContent = async () => {
 
   if (!id) return null;
 
-  const investments = await getUserInvestments(id);
   const apartments = await getUserAparmtents(id.toString());
 
   const plainApartments = JSON.parse(JSON.stringify(apartments));
