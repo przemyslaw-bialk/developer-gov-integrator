@@ -7,6 +7,7 @@ import { getUserAparmtents } from "@/services/apartment.service";
 import TotalQtnOfApartments from "@/components/(admin)/apartment/TotalQtnOfApartments";
 import SoldApartments from "@/components/(admin)/apartment/SoldApartments";
 import AvailableApartments from "@/components/(admin)/apartment/AvailableApartments";
+import ApartmentStatusChart from "@/components/(admin)/apartment/charts/ApartmentStatusChart";
 
 const AdminContent = async () => {
   const { getUser } = getKindeServerSession();
@@ -18,6 +19,8 @@ const AdminContent = async () => {
   const investments = await getUserInvestments(id);
   const apartments = await getUserAparmtents(id.toString());
 
+  const plainApartments = JSON.parse(JSON.stringify(apartments));
+
   return (
     <div>
       <SectionHeader>Pulpit</SectionHeader>
@@ -27,6 +30,9 @@ const AdminContent = async () => {
         <TotalQtnOfApartments apartments={apartments} />
         <SoldApartments apartments={apartments} />
         <AvailableApartments apartments={apartments} />
+      </div>
+      <div className="mt-12">
+        <ApartmentStatusChart apartments={plainApartments} />
       </div>
     </div>
   );
