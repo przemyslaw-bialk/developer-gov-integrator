@@ -66,6 +66,23 @@ const AddApartmentForm = ({ investments }: Props) => {
             {errors.apartmentNumber?.message}
           </p>
         </div>
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="apartmentArea"
+            className="text-sm font-medium text-text"
+          >
+            Powierzchnia
+          </label>
+          <input
+            {...register("apartmentArea")}
+            id="apartmentArea"
+            placeholder="np. 22m²"
+            className="rounded-xl border border-border bg-bg px-4 py-3 text-sm text-text outline-none transition placeholder:text-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/10"
+          />
+          <p className="min-h-5 text-sm text-red-500">
+            {errors.apartmentArea?.message}
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="flex flex-col gap-2">

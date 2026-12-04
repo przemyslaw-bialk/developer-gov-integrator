@@ -1,6 +1,5 @@
 import SectionHeader from "@/components/ui/SectionHeader";
 import SectionSubtittle from "@/components/ui/SectionSubtittle";
-import { getUserInvestments } from "@/services/investment.service";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 import TotalInvestmentValue from "@/components/(admin)/investment/TotalInvestmentValue";
 import { getUserAparmtents } from "@/services/apartment.service";
@@ -8,6 +7,8 @@ import TotalQtnOfApartments from "@/components/(admin)/apartment/TotalQtnOfApart
 import SoldApartments from "@/components/(admin)/apartment/SoldApartments";
 import AvailableApartments from "@/components/(admin)/apartment/AvailableApartments";
 import ApartmentStatusChart from "@/components/(admin)/apartment/charts/ApartmentStatusChart";
+import AverageApartmentPrice from "@/components/(admin)/apartment/AverageApartmentPrice";
+import AverageApartmentArea from "@/components/(admin)/apartment/AverageApartmentArea";
 
 const AdminContent = async () => {
   const { getUser } = getKindeServerSession();
@@ -33,6 +34,8 @@ const AdminContent = async () => {
       <div className="mt-12">
         <ApartmentStatusChart apartments={plainApartments} />
       </div>
+      <AverageApartmentPrice apartments={apartments} />
+      <AverageApartmentArea apartments={apartments} />
     </div>
   );
 };

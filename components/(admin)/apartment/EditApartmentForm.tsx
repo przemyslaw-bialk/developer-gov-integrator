@@ -63,6 +63,23 @@ const EditApartmentForm = ({ apartment, setShowModal }: Props) => {
             </div>
             <div className="flex flex-col">
               <label
+                htmlFor="apartmentNumber"
+                className="mb-2 block text-sm font-semibold text-text"
+              >
+                Powierzchnia{" "}
+              </label>
+              <input
+                {...register("apartmentArea")}
+                defaultValue={apartment.apartmentArea}
+                id="apartmentArea"
+                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-text outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/10"
+              />
+              <p className="mt-1 min-h-5 text-sm text-red-500">
+                {errors.apartmentArea?.message}
+              </p>
+            </div>
+            <div className="flex flex-col">
+              <label
                 htmlFor="priceOfApartment"
                 className="mb-2 block text-sm font-semibold text-text"
               >

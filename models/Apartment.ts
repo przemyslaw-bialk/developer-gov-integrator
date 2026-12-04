@@ -10,6 +10,9 @@ const apartmentSchema = new Schema({
   pricePerMeterSquare: {
     type: Number,
   },
+  apartmentArea: {
+    type: Number,
+  },
   dateOfNewPrice: {
     type: String,
   },
