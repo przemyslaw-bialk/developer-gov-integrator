@@ -9,6 +9,8 @@ import AvailableApartments from "@/components/(admin)/apartment/AvailableApartme
 import ApartmentStatusChart from "@/components/(admin)/apartment/charts/ApartmentStatusChart";
 import AverageApartmentPrice from "@/components/(admin)/apartment/AverageApartmentPrice";
 import AverageApartmentArea from "@/components/(admin)/apartment/AverageApartmentArea";
+import { getUserInvestments } from "@/services/investment.service";
+import UserInvestements from "@/components/(admin)/investment/UserInvestments";
 
 const AdminContent = async () => {
   const { getUser } = getKindeServerSession();
@@ -18,6 +20,9 @@ const AdminContent = async () => {
   if (!id) return null;
 
   const apartments = await getUserAparmtents(id.toString());
+  const investments = await getUserInvestments(id.toString());
+
+  console.log(investments);
 
   const plainApartments = JSON.parse(JSON.stringify(apartments));
 
@@ -36,6 +41,7 @@ const AdminContent = async () => {
       </div>
       <AverageApartmentPrice apartments={apartments} />
       <AverageApartmentArea apartments={apartments} />
+      <UserInvestements investments={investments} />
     </div>
   );
 };
