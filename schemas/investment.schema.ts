@@ -7,7 +7,11 @@ export const InvestmentSchema = z.object({
     .positive("wieksza od 0!"),
 });
 
-export type Investment = z.infer<typeof InvestmentSchema>;
+export type InvestmentFormData = z.infer<typeof InvestmentSchema>;
+
+export type Investment = InvestmentFormData & {
+  _id: string;
+};
 export type InvestmentState = {
   success?: boolean;
   message?: string;

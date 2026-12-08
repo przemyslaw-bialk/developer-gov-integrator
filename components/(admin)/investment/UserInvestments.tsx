@@ -1,4 +1,6 @@
+"use client";
 import { Investment } from "@/schemas/investment.schema";
+import Link from "next/link";
 import { PiBuildingsLight, PiArrowUpRight } from "react-icons/pi";
 
 type Props = {
@@ -8,13 +10,6 @@ type Props = {
 const UserInvestements = ({ investments }: Props) => {
   return (
     <section className="mt-8">
-      <div className="mb-4">
-        <h2 className="text-lg font-semibold text-text">Moje inwestycje</h2>
-        <p className="mt-1 text-sm text-muted">
-          Inwestycje przypisane do Twojego konta.
-        </p>
-      </div>
-
       <div className="overflow-hidden rounded-xl border border-border bg-surface">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-3">
@@ -40,9 +35,9 @@ const UserInvestements = ({ investments }: Props) => {
           </div>
         ) : (
           <div className="divide-y divide-border">
-            {investments.map((investment, i) => (
+            {investments.map((investment) => (
               <div
-                key={i}
+                key={investment._id}
                 className="flex items-center justify-between px-5 py-4 transition-colors hover:bg-surface-secondary/50"
               >
                 <div className="flex min-w-0 items-center gap-3">
@@ -54,8 +49,9 @@ const UserInvestements = ({ investments }: Props) => {
                     {investment.name}
                   </p>
                 </div>
-
-                <PiArrowUpRight className="shrink-0 text-lg text-muted" />
+                <Link href={`/admin/investments/${investment._id}`}>
+                  <PiArrowUpRight className="shrink-0 text-lg text-muted" />
+                </Link>
               </div>
             ))}
           </div>

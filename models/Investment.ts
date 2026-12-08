@@ -9,6 +9,18 @@ const investmentSchema = new Schema({
     type: Number,
     required: true,
   },
+  lat: {
+    type: Number,
+    required: true,
+  },
+  lng: {
+    type: Number,
+    required: true,
+  },
+  address: {
+    type: String,
+    required: true,
+  },
   userId: {
     type: String,
     required: true,
