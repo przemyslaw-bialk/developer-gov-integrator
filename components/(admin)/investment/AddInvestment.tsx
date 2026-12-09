@@ -1,67 +1,65 @@
 "use client";
 
-import { createInvestmentAction } from "@/actions/investment.actions";
-import ErrorInfo from "@/components/ui/ErrorInfo";
-import { InvestmentState } from "@/schemas/investment.schema";
-import { useActionState, useEffect, useRef } from "react";
-import { toast } from "sonner";
-
-const initialState: InvestmentState = {
-  success: false,
-  message: "",
-  errors: {},
-};
+import {
+  InvestmentFormData,
+  InvestmentSchema,
+} from "@/schemas/investment.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
 const InvestmentForm = () => {
-  const [state, formAction, isPending] = useActionState(
-    createInvestmentAction,
-    initialState,
-  );
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ resolver: zodResolver(InvestmentSchema) });
 
-  const lastHandledStateRef = useRef(initialState);
-  useEffect(() => {
-    if (!state.message || lastHandledStateRef.current === state) return;
-    lastHandledStateRef.current = state;
-
-    if (state.success) {
-      toast.success(state.message);
-    } else {
-      toast.error(state.message);
-    }
-  }, [state]);
+  const onSubmit = (data: InvestmentFormData) => {
+    console.log(data);
+  };
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={handleSubmit(onSubmit, (errors) => console.log(errors))}
+    >
       <div>
         <label htmlFor="name">Nazwa inwestycji</label>
+        <input {...register("name")} className="w-full rounded-lg border p-2" />
+        <p>{errors.name?.message}</p>
+      </div>
+      <div>
+        <label htmlFor="lat">Szerokość geograficzna</label>
+        <input {...register("lat")} className="w-full rounded-lg border p-2" />
+        <p>{errors.lat?.message}</p>
+      </div>
+      <div>
+        <label htmlFor="lng">Długość geograficzna</label>
+        <input {...register("lng")} className="w-full rounded-lg border p-2" />
+        <p>{errors.lng?.message}</p>
+      </div>
+      <div>
+        <label htmlFor="address">Pełny adres</label>
         <input
-          id="name"
-          name="name"
-          type="text"
-          required
+          {...register("address")}
           className="w-full rounded-lg border p-2"
         />
-        {state.errors?.name && <ErrorInfo text={state.errors.name[0]} />}
+        <p>{errors.address?.message}</p>
+      </div>
+      <div>
+        <label htmlFor="prospectus">Link do prospektu</label>
+        <input
+          {...register("prospectus")}
+          className="w-full rounded-lg border p-2"
+        />
+        <p>{errors.prospectus?.message}</p>
       </div>
 
-      <div>
-        <label htmlFor="price">Cena</label>
-        <input
-          id="price"
-          name="price"
-          type="number"
-          min="0.01"
-          step="0.01"
-          required
-          className="w-full rounded-lg border p-2"
-        />
-      </div>
       <button
         type="submit"
         className="rounded-lg bg-primary px-4 py-2 text-white"
-        disabled={isPending}
       >
-        {isPending ? "Zapisywanie..." : "Dodaj inwestycję"}
+        dodaj
       </button>
     </form>
   );

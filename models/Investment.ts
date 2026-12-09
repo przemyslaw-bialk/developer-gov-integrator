@@ -5,10 +5,6 @@ const investmentSchema = new Schema({
     type: String,
     required: true,
   },
-  price: {
-    type: Number,
-    required: true,
-  },
   lat: {
     type: Number,
     required: true,
@@ -20,6 +16,9 @@ const investmentSchema = new Schema({
   address: {
     type: String,
     required: true,
+  },
+  prospectus: {
+    type: String,
   },
   userId: {
     type: String,
