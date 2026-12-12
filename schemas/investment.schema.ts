@@ -10,7 +10,7 @@ export const InvestmentSchema = z.object({
 
 export type InvestmentFormData = z.infer<typeof InvestmentSchema>;
 
-export type Investment = InvestmentFormData & {
+export type InvestmentType = InvestmentFormData & {
   _id: string;
   userId: string;
 };

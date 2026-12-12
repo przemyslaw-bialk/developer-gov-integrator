@@ -1,14 +1,11 @@
 import dbConnect from "@/lib/server";
 import connectDB from "@/lib/server";
 import Investment from "@/models/Investment";
+import { InvestmentFormData } from "@/schemas/investment.schema";
 
-type InvestmentData = {
-  name: string;
-  price: number;
-  userId: string;
-};
-
-export const createInvestment = async (data: InvestmentData) => {
+export const createInvestment = async (
+  data: InvestmentFormData & { userId: string },
+) => {
   await connectDB();
 
   const investment = await Investment.create(data);

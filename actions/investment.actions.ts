@@ -1,7 +1,7 @@
 "use server";
 
 import requireAdmin from "@/lib/auth/require-admin";
-import { InvestmentSchema, InvestmentState } from "@/schemas/investment.schema";
+import { InvestmentSchema } from "@/schemas/investment.schema";
 import {
   createInvestment,
   deleteInvestment,
@@ -9,39 +9,33 @@ import {
 import { revalidatePath } from "next/cache";
 import z from "zod";
 
-export const createInvestmentAction = async (
-  prevState: InvestmentState,
-  formData: FormData,
-): Promise<InvestmentState> => {
+export const createInvestmentAction = async (data: unknown) => {
   const user = await requireAdmin();
+  const validatedData = InvestmentSchema.safeParse(data);
 
-  const validatedFields = InvestmentSchema.safeParse({
-    name: formData.get("name"),
-    price: formData.get("price"),
-  });
-
-  if (!validatedFields.success) {
+  if (!validatedData.success) {
     return {
       success: false,
-      message: "popraw błędy w formularzu!",
-      errors: z.flattenError(validatedFields.error).fieldErrors,
+      errors: z.flattenError(validatedData.error).fieldErrors,
     };
   }
 
-  const { name, price } = validatedFields.data;
-
   try {
-    await createInvestment({ name, price, userId: user.id });
-    revalidatePath("/admin/investments");
+    await createInvestment({
+      ...validatedData.data,
+      userId: user.id,
+    });
 
     return {
       success: true,
-      message: "inwestycja dodana!",
+      message: "dodano",
     };
   } catch (error) {
+    console.error("failed to create investment", error);
+
     return {
       success: false,
-      message: "Wystąpił błąd podczas zapisywania do bazy.",
+      message: "nie udało się utworzyć inwestycji!",
     };
   }
 };

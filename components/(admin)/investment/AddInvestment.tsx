@@ -1,21 +1,31 @@
 "use client";
 
+import { createInvestmentAction } from "@/actions/investment.actions";
 import {
   InvestmentFormData,
   InvestmentSchema,
 } from "@/schemas/investment.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 const InvestmentForm = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({ resolver: zodResolver(InvestmentSchema) });
 
-  const onSubmit = (data: InvestmentFormData) => {
-    console.log(data);
+  const onSubmit = async (data: InvestmentFormData) => {
+    const result = await createInvestmentAction(data);
+
+    if (result.success) {
+      toast.success("inwestycja utworzona!");
+      reset();
+    } else {
+      toast.error("spróbuj ponownie!");
+    }
   };
 
   return (
