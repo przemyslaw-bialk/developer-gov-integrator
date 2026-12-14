@@ -11,6 +11,7 @@ import AverageApartmentPrice from "@/components/(admin)/apartment/AverageApartme
 import AverageApartmentArea from "@/components/(admin)/apartment/AverageApartmentArea";
 import { getUserInvestments } from "@/services/investment.service";
 import UserInvestements from "@/components/(admin)/investment/UserInvestments";
+import ApartmentSoldAndReservedChart from "@/components/(admin)/apartment/charts/ApartmentSoldAndReservedChart";
 
 const AdminContent = async () => {
   const { getUser } = getKindeServerSession();
@@ -36,6 +37,7 @@ const AdminContent = async () => {
         <SoldApartments apartments={apartments} />
         <AvailableApartments apartments={apartments} />
       </div>
+      <ApartmentSoldAndReservedChart />
       <div className="mt-12">
         <ApartmentStatusChart apartments={plainApartments} />
       </div>
