@@ -1,5 +1,6 @@
 "use client";
 
+import { ApartmentFormData } from "@/schemas/apartment.schema";
 import {
   Bar,
   BarChart,
@@ -11,35 +12,61 @@ import {
   CartesianGrid,
 } from "recharts";
 
-const ApartmentSoldAndReservedChart = () => {
-  const data = [
-    { month: "Styczeń", sold: 21, reserved: 10 },
-    { month: "Luty", sold: 13, reserved: 15 },
-    { month: "Marzec", sold: 31, reserved: 8 },
-    { month: "Kwiecień", sold: 21, reserved: 12 },
-    { month: "Maj", sold: 18, reserved: 14 },
-    { month: "Czerwiec", sold: 25, reserved: 11 },
-    { month: "Lipiec", sold: 16, reserved: 9 },
-    { month: "Sierpień", sold: 28, reserved: 13 },
-    { month: "Wrzesień", sold: 22, reserved: 7 },
-    { month: "Październik", sold: 19, reserved: 16 },
-    { month: "Listopad", sold: 27, reserved: 12 },
-    { month: "Grudzień", sold: 30, reserved: 18 },
+type Props = {
+  apartments: (ApartmentFormData & {
+    updatedAt: string;
+  })[];
+};
+
+const ApartmentSoldAndReservedChart = ({ apartments }: Props) => {
+  const months = [
+    "Styczeń",
+    "Luty",
+    "Marzec",
+    "Kwiecień",
+    "Maj",
+    "Czerwiec",
+    "Lipiec",
+    "Sierpień",
+    "Wrzesień",
+    "Październik",
+    "Listopad",
+    "Grudzień",
   ];
+
+  const apartmentsData = months.map((month) => ({
+    month,
+    sold: 0,
+    reserved: 0,
+  }));
+
+  apartments.forEach((apartment) => {
+    const date = new Date(apartment.updatedAt);
+    const monthIndex = date.getMonth();
+
+    if (apartment.status === "SOLD") {
+      apartmentsData[monthIndex].sold++;
+    }
+
+    if (apartment.status === "RESERVED") {
+      apartmentsData[monthIndex].reserved++;
+    }
+  });
 
   return (
     <div>
       <p className="mb-4">Sprzedaż i rezerwacje mieszkań</p>
-      <div className="h-[350px] w-full ">
+
+      <div className="h-[330px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={data}
+            data={apartmentsData}
             margin={{ top: 10, right: 10, left: -30, bottom: 5 }}
             barGap={4}
           >
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="month" tick={{ fontSize: 10 }} />
-            <YAxis />
+            <YAxis domain={[0, 10]} />
             <Tooltip />
             <Legend />
             <Bar dataKey="sold" name="Sprzedane" fill="#30483d" />

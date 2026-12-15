@@ -37,7 +37,7 @@ const AdminContent = async () => {
         <SoldApartments apartments={apartments} />
         <AvailableApartments apartments={apartments} />
       </div>
-      <ApartmentSoldAndReservedChart />
+      <ApartmentSoldAndReservedChart apartments={plainApartments} />
       <div className="mt-12">
         <ApartmentStatusChart apartments={plainApartments} />
       </div>
