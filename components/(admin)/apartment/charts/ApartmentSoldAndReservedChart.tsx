@@ -54,7 +54,7 @@ const ApartmentSoldAndReservedChart = ({ apartments }: Props) => {
   });
 
   return (
-    <div>
+    <div className="flex-1">
       <p className="mb-4">Sprzedaż i rezerwacje mieszkań</p>
 
       <div className="h-[330px]">

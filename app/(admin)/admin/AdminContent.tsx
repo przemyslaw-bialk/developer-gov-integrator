@@ -12,6 +12,7 @@ import AverageApartmentArea from "@/components/(admin)/apartment/AverageApartmen
 import { getUserInvestments } from "@/services/investment.service";
 import UserInvestements from "@/components/(admin)/investment/UserInvestments";
 import ApartmentSoldAndReservedChart from "@/components/(admin)/apartment/charts/ApartmentSoldAndReservedChart";
+import FastAdminActions from "@/components/(admin)/fast-admin-actions/FastAdminActions";
 
 const AdminContent = async () => {
   const { getUser } = getKindeServerSession();
@@ -37,7 +38,10 @@ const AdminContent = async () => {
         <SoldApartments apartments={apartments} />
         <AvailableApartments apartments={apartments} />
       </div>
-      <ApartmentSoldAndReservedChart apartments={plainApartments} />
+      <div className="flex items-start gap-4 mt-4">
+        <ApartmentSoldAndReservedChart apartments={plainApartments} />
+        <FastAdminActions />
+      </div>
       <div className="mt-12">
         <ApartmentStatusChart apartments={plainApartments} />
       </div>
