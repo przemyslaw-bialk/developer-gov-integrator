@@ -57,7 +57,7 @@ const ApartmentSoldAndReservedChart = ({ apartments }: Props) => {
     <div className="flex-1">
       <p className="mb-4">Sprzedaż i rezerwacje mieszkań</p>
 
-      <div className="h-[330px]">
+      <div className="h-[330px] ">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={apartmentsData}

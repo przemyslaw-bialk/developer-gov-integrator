@@ -39,9 +39,12 @@ const AdminContent = async () => {
         <AvailableApartments apartments={apartments} />
         <ReservedApartments apartments={apartments} />
       </div>
-      <div className="flex items-start gap-4 mt-4">
-        <ApartmentSoldAndReservedChart apartments={plainApartments} />
-        <div className="flex gap-4 flex-col">
+      <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-start">
+        <div className="w-full flex-1">
+          <ApartmentSoldAndReservedChart apartments={plainApartments} />
+        </div>
+
+        <div className="flex w-full flex-col gap-4 md:w-auto">
           <TotalInvestmentValue apartments={apartments} />
           <FastAdminActions />
         </div>
