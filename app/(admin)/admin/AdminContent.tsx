@@ -13,6 +13,7 @@ import { getUserInvestments } from "@/services/investment.service";
 import UserInvestements from "@/components/(admin)/investment/UserInvestments";
 import ApartmentSoldAndReservedChart from "@/components/(admin)/apartment/charts/ApartmentSoldAndReservedChart";
 import FastAdminActions from "@/components/(admin)/fast-admin-actions/FastAdminActions";
+import ReservedApartments from "@/components/(admin)/apartment/ReservedApartments";
 
 const AdminContent = async () => {
   const { getUser } = getKindeServerSession();
@@ -33,14 +34,17 @@ const AdminContent = async () => {
       <SectionHeader>Pulpit</SectionHeader>
       <SectionSubtittle>Podsumowanie Twoich inwestycji</SectionSubtittle>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4 mt-6 ">
-        <TotalInvestmentValue apartments={apartments} />
         <TotalQtnOfApartments apartments={apartments} />
         <SoldApartments apartments={apartments} />
         <AvailableApartments apartments={apartments} />
+        <ReservedApartments apartments={apartments} />
       </div>
       <div className="flex items-start gap-4 mt-4">
         <ApartmentSoldAndReservedChart apartments={plainApartments} />
-        <FastAdminActions />
+        <div className="flex gap-4 flex-col">
+          <TotalInvestmentValue apartments={apartments} />
+          <FastAdminActions />
+        </div>
       </div>
       <div className="mt-12">
         <ApartmentStatusChart apartments={plainApartments} />
