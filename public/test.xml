@@ -1,62 +1,217 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <ns2:datasets xmlns:ns2="urn:otwarte-dane:harvester:1.13" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <dataset status="published">
-    <extIdent>przemek.bialkwno@gmail.com</extIdent>
-    <title>
-      <polish>Ceny ofertowe mieszkań dewelopera CALIBRE AND SONS w 2026</polish>
-      <english>Offer prices of apartments of CALIBRE AND SONS in 2026</english>
-    </title>
-
-    <description>
-      <polish>
-        Zbiór danych zawiera informacje o cenach ofertowych mieszkań dewelopera CALIBRE AND SONS udostępniane zgodnie z art. 19b. ust. 1 Ustawy z dnia 20 maja 2021 r. o ochronie praw nabywcy lokalu mieszkalnego lub domu jednorodzinnego oraz Deweloperskim Funduszu Gwarancyjnym.
-      </polish>
-      <english>
-        The dataset contains information on offer prices of apartments of CALIBRE AND SONS made available in accordance with art. 19b. ust. 1 of the Act of 20 May 2021 on the protection of the rights of purchasers of residential premises or single-family houses and the Developers Guarantee Fund.
-      </english>
-    </description>
-
-    <updateFrequency>daily</updateFrequency>
-
-    <hasDynamicData>false</hasDynamicData>
-    <hasHighValueData>true</hasHighValueData>
-    <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
-    <hasResearchData>false</hasResearchData>
-
-    <categories>
-      <category>ECON</category>
-    </categories>
-
-    <resources>
-      
-      <resource status="published">
-        <extIdent>sdizpc_piotr_cywinski_nr1</extIdent>
-        <url>https://dane.sdizpc.pl/ceny-ofertowe-mieszkan-sdizpc-2026-09-22.csv</url>
+      <dataset status="published">
+        <extIdent>6b13c6732c2810fa4e3ab5cd</extIdent>
         <title>
-          <polish>Ceny ofertowe mieszkań dewelopera SDIZPC - Sprzedaż doradztwo i zarządzanie Piotr Cywiński 2026-09-22</polish>
-          <english>Offer prices for developer's apartments SDIZPC - Sprzedaż doradztwo i zarządzanie Piotr Cywiński 2026-09-22</english>
+          <polish>Ceny ofertowe mieszkań - os. sloneczne - 2026</polish>
+          <english>Offer prices of apartments - os. sloneczne - 2026</english>
         </title>
+
         <description>
-          <polish>Dane dotyczące cen ofertowych mieszkań dewelopera CALIBRE AND SONS udostępnione 2026-09-22 zgodnie z art. 19b. ust. 1 Ustawy z dnia 20 maja 2021 r. o ochronie praw nabywcy lokalu mieszkalnego lub domu jednorodzinnego oraz Deweloperskim Funduszu Gwarancyjnym.</polish>
-          <english>Data on offer prices of apartments of the developer CALIBRE AND SONS made available 2026-09-22 in accordance with art. 19b. ust. 1 of the Act of 20 May 2021 on the protection of the rights of purchasers of residential premises or single-family houses and the Developers Guarantee Fund.</english>
+          <polish>
+            Zbiór danych zawiera informacje o cenach ofertowych mieszkań dewelopera CALIBRE AND SONS w inwestycji os. sloneczne.
+          </polish>
+          <english>
+            The dataset contains information on offer prices of apartments of CALIBRE AND SONS in investment os. sloneczne.
+          </english>
         </description>
-        <availability>local</availability>
-        <dataDate>2026-09-22</dataDate>
-        <specialSigns>
-          <specialSign>X</specialSign>
-        </specialSigns>
+
+        <updateFrequency>daily</updateFrequency>
+
         <hasDynamicData>false</hasDynamicData>
         <hasHighValueData>true</hasHighValueData>
         <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
         <hasResearchData>false</hasResearchData>
-        <containsProtectedData>false</containsProtectedData>
-      </resource>
-    </resources>
-   
-    <tags>
-      <tag lang="pl">Deweloper</tag>
-    </tags>
-  </dataset>
+
+        <categories>
+          <category>ECON</category>
+        </categories>
+
+        <resources>
+          
+        <resource status="published">
+          <extIdent>6b2aa11c1fc2d55cc41e0d73</extIdent>
+
+          <url>https://twoja-domena.pl/csv/6b13c6732c2810fa4e3ab5cd/6b2aa11c1fc2d55cc41e0d73.csv</url>
+
+          <title>
+            <polish>Mieszkanie TEST - os. sloneczne</polish>
+            <english>Apartment TEST - os. sloneczne</english>
+          </title>
+
+          <description>
+            <polish>
+              Dane dotyczące mieszkania TEST w inwestycji os. sloneczne.
+            </polish>
+            <english>
+              Data concerning apartment TEST in investment os. sloneczne.
+            </english>
+          </description>
+
+          <availability>local</availability>
+          <dataDate>2026-12-22</dataDate>
+
+          <specialSigns>
+            <specialSign>X</specialSign>
+          </specialSigns>
+
+          <hasDynamicData>false</hasDynamicData>
+          <hasHighValueData>true</hasHighValueData>
+          <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
+          <hasResearchData>false</hasResearchData>
+          <containsProtectedData>false</containsProtectedData>
+        </resource>
+      
+
+        <resource status="published">
+          <extIdent>6b2aa1391fc2d55cc41e0d74</extIdent>
+
+          <url>https://twoja-domena.pl/csv/6b13c6732c2810fa4e3ab5cd/6b2aa1391fc2d55cc41e0d74.csv</url>
+
+          <title>
+            <polish>Mieszkanie 12 - os. sloneczne</polish>
+            <english>Apartment 12 - os. sloneczne</english>
+          </title>
+
+          <description>
+            <polish>
+              Dane dotyczące mieszkania 12 w inwestycji os. sloneczne.
+            </polish>
+            <english>
+              Data concerning apartment 12 in investment os. sloneczne.
+            </english>
+          </description>
+
+          <availability>local</availability>
+          <dataDate>2026-12-22</dataDate>
+
+          <specialSigns>
+            <specialSign>X</specialSign>
+          </specialSigns>
+
+          <hasDynamicData>false</hasDynamicData>
+          <hasHighValueData>true</hasHighValueData>
+          <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
+          <hasResearchData>false</hasResearchData>
+          <containsProtectedData>false</containsProtectedData>
+        </resource>
+      
+        </resources>
+
+        <tags>
+          <tag lang="pl">Deweloper</tag>
+        </tags>
+      </dataset>
+    
+
+      <dataset status="published">
+        <extIdent>6b2638a633ac9994f70c6208</extIdent>
+
+        <title>
+          <polish>Ceny ofertowe mieszkań - maslo - 2026</polish>
+          <english>Offer prices of apartments - maslo - 2026</english>
+        </title>
+
+        <description>
+          <polish>
+            Zbiór danych zawiera informacje o cenach ofertowych mieszkań dewelopera CALIBRE AND SONS w inwestycji maslo.
+          </polish>
+          <english>
+            The dataset contains information on offer prices of apartments of CALIBRE AND SONS in investment maslo.
+          </english>
+        </description>
+
+        <updateFrequency>daily</updateFrequency>
+
+        <hasDynamicData>false</hasDynamicData>
+        <hasHighValueData>true</hasHighValueData>
+        <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
+        <hasResearchData>false</hasResearchData>
+
+        <categories>
+          <category>ECON</category>
+        </categories>
+
+        <resources>
+          
+        </resources>
+
+        <tags>
+          <tag lang="pl">Deweloper</tag>
+        </tags>
+      </dataset>
+    
+
+      <dataset status="published">
+        <extIdent>6b26407f33ac9994f70c6209</extIdent>
+
+        <title>
+          <polish>Ceny ofertowe mieszkań - Os sloneczne w chuj - 2026</polish>
+          <english>Offer prices of apartments - Os sloneczne w chuj - 2026</english>
+        </title>
+
+        <description>
+          <polish>
+            Zbiór danych zawiera informacje o cenach ofertowych mieszkań dewelopera CALIBRE AND SONS w inwestycji Os sloneczne w chuj.
+          </polish>
+          <english>
+            The dataset contains information on offer prices of apartments of CALIBRE AND SONS in investment Os sloneczne w chuj.
+          </english>
+        </description>
+
+        <updateFrequency>daily</updateFrequency>
+
+        <hasDynamicData>false</hasDynamicData>
+        <hasHighValueData>true</hasHighValueData>
+        <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
+        <hasResearchData>false</hasResearchData>
+
+        <categories>
+          <category>ECON</category>
+        </categories>
+
+        <resources>
+          
+        <resource status="published">
+          <extIdent>6b2641c233ac9994f70c620a</extIdent>
+
+          <url>https://twoja-domena.pl/csv/6b26407f33ac9994f70c6209/6b2641c233ac9994f70c620a.csv</url>
+
+          <title>
+            <polish>Mieszkanie 123 - Os sloneczne w chuj</polish>
+            <english>Apartment 123 - Os sloneczne w chuj</english>
+          </title>
+
+          <description>
+            <polish>
+              Dane dotyczące mieszkania 123 w inwestycji Os sloneczne w chuj.
+            </polish>
+            <english>
+              Data concerning apartment 123 in investment Os sloneczne w chuj.
+            </english>
+          </description>
+
+          <availability>local</availability>
+          <dataDate>2026-12-22</dataDate>
+
+          <specialSigns>
+            <specialSign>X</specialSign>
+          </specialSigns>
+
+          <hasDynamicData>false</hasDynamicData>
+          <hasHighValueData>true</hasHighValueData>
+          <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
+          <hasResearchData>false</hasResearchData>
+          <containsProtectedData>false</containsProtectedData>
+        </resource>
+      
+        </resources>
+
+        <tags>
+          <tag lang="pl">Deweloper</tag>
+        </tags>
+      </dataset>
+    
 
 </ns2:datasets>
