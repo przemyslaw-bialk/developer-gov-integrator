@@ -4,6 +4,7 @@ import path from "node:path";
 import { getUserProfileInfo } from "../services/profile.service";
 import { getUserInvestments } from "@/services/investment.service";
 import { generateInvestments } from "./generateInvestments";
+import { generateCSV } from "./generateCSV";
 
 const generateXML = async () => {
   const userId = process.env.USER_ID;
@@ -24,6 +25,8 @@ const generateXML = async () => {
     user,
     investments: userInvestments,
   });
+
+  await generateCSV({ investments: userInvestments });
 
   const content = `<?xml version="1.0" encoding="UTF-8"?>
 

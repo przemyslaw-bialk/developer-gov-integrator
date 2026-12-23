@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <ns2:datasets xmlns:ns2="urn:otwarte-dane:harvester:1.13" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+
       <dataset status="published">
         <extIdent>6b13c6732c2810fa4e3ab5cd</extIdent>
+
         <title>
           <polish>Ceny ofertowe mieszkań - os. sloneczne - 2026</polish>
           <english>Offer prices of apartments - os. sloneczne - 2026</english>
@@ -50,7 +53,7 @@
           </description>
 
           <availability>local</availability>
-          <dataDate>2026-12-22</dataDate>
+          <dataDate>2026-12-23</dataDate>
 
           <specialSigns>
             <specialSign>X</specialSign>
@@ -84,7 +87,41 @@
           </description>
 
           <availability>local</availability>
-          <dataDate>2026-12-22</dataDate>
+          <dataDate>2026-12-23</dataDate>
+
+          <specialSigns>
+            <specialSign>X</specialSign>
+          </specialSigns>
+
+          <hasDynamicData>false</hasDynamicData>
+          <hasHighValueData>true</hasHighValueData>
+          <hasHighValueDataFromEuropeanCommissionList>false</hasHighValueDataFromEuropeanCommissionList>
+          <hasResearchData>false</hasResearchData>
+          <containsProtectedData>false</containsProtectedData>
+        </resource>
+      
+
+        <resource status="published">
+          <extIdent>6b2b8a5459c322234ccc6d27</extIdent>
+
+          <url>https://twoja-domena.pl/csv/6b13c6732c2810fa4e3ab5cd/6b2b8a5459c322234ccc6d27.csv</url>
+
+          <title>
+            <polish>Mieszkanie 21-B - os. sloneczne</polish>
+            <english>Apartment 21-B - os. sloneczne</english>
+          </title>
+
+          <description>
+            <polish>
+              Dane dotyczące mieszkania 21-B w inwestycji os. sloneczne.
+            </polish>
+            <english>
+              Data concerning apartment 21-B in investment os. sloneczne.
+            </english>
+          </description>
+
+          <availability>local</availability>
+          <dataDate>2026-12-23</dataDate>
 
           <specialSigns>
             <specialSign>X</specialSign>
@@ -193,7 +230,7 @@
           </description>
 
           <availability>local</availability>
-          <dataDate>2026-12-22</dataDate>
+          <dataDate>2026-12-23</dataDate>
 
           <specialSigns>
             <specialSign>X</specialSign>
