@@ -112,27 +112,6 @@
 
 // loops();
 
-const investments = [
-  {
-    name: "Osiedle Słoneczne",
-    apartments: [
-      { number: "A1", price: 400000, status: "AVAILABLE" },
-      { number: "A2", price: 450000, status: "SOLD" },
-      { number: "A3", price: 420000, status: "RESERVED" },
-      { number: "A4", price: 390000, status: "AVAILABLE" },
-    ],
-  },
-  {
-    name: "Nowa Przystań",
-    apartments: [
-      { number: "B1", price: 500000, status: "SOLD" },
-      { number: "B2", price: 550000, status: "AVAILABLE" },
-      { number: "B3", price: 600000, status: "RESERVED" },
-      { number: "B4", price: 580000, status: "SOLD" },
-      { number: "B5", price: 530000, status: "AVAILABLE" },
-    ],
-  },
-];
 /* Dla każdej inwestycji wyświetl tylko mieszkania, które są dostępne (AVAILABLE) i kosztują mniej niż 500 000 zł. */
 
 // const loops = () => {
@@ -211,26 +190,251 @@ const investments = [
 
 // loops("A1");
 
+const investments = [
+  {
+    name: "Osiedle Słoneczne",
+    apartments: [
+      { number: "A1", price: 1400000, status: "AVAILABLE" },
+      { number: "A2", price: 450000, status: "SOLD" },
+    ],
+  },
+  {
+    name: "Nowa Przystań",
+    apartments: [
+      { number: "B1", price: 500000, status: "SOLD" },
+      { number: "B2", price: 550000, status: "AVAILABLE" },
+      { number: "B3", price: 600000, status: "RESERVED" },
+      { number: "B4", price: 580000, status: "SOLD" },
+      { number: "B5", price: 530000, status: "AVAILABLE" },
+      { number: "B6", price: 590000, status: "AVAILABLE" },
+    ],
+  },
+];
 /* najtansze, najdrozsze mieszkanie) */
+// const loops = () => {
+//   for (const investment of investments) {
+//     let cheapestApartment = investment.apartments[0];
+//     let mostExpensiveApartment = investment.apartments[0];
+
+//     for (const apartment of investment.apartments) {
+//       if (apartment.price < cheapestApartment.price) {
+//         cheapestApartment = apartment;
+//       }
+
+//       if (apartment.price > mostExpensiveApartment.price) {
+//         mostExpensiveApartment = apartment;
+//       }
+//     }
+
+//     console.log("Inwestycja:", investment.name);
+//     console.log("Najtańsze:", cheapestApartment);
+//     console.log("Najdroższe:", mostExpensiveApartment);
+//   }
+// };
+
+// loops();
+
+/* znajdz inwestycje z najwieszka iloscia dostepnych mieszkan */
+
+// zapetlic po inwestyycjach
+// zapetlic mieszkaniach
+// policzyc ilosc dsotepnych mieszkan dla kazdej inwestycji po statusie AVAILABLE
+// przpysiac pierwsza inwestycje jako startowa
+// porownywac jej ilosc dostepnych mieszkan z iloscia mieszkan obecnej inwestycji
+// const loops = () => {
+//   let investmentWithMostAvailableApartments = investments[0];
+//   let maxAvailableApartmnets = 0;
+
+//   for (const investment of investments) {
+//     let availableApartments = 0;
+//     for (const apartment of investment.apartments) {
+//       if (apartment.status === "AVAILABLE") {
+//         availableApartments = availableApartments + 1;
+//       }
+//     }
+//     if (maxAvailableApartmnets < availableApartments) {
+//       maxAvailableApartmnets = availableApartments;
+//       investmentWithMostAvailableApartments = investment;
+//     }
+//   }
+
+//   console.log(investmentWithMostAvailableApartments);
+// };
+
+// loops();
+
+/* Znajdź inwestycję, która ma największą łączną wartość dostępnych mieszkań. */
+// const loops = () => {
+//   let mostExpensiveInvestment = investments[0];
+//   let maxPriceOfAvailableApartments = 0;
+
+//   for (const investment of investments) {
+//     let priceOfAvailableApartments = 0;
+
+//     for (const apartment of investment.apartments) {
+//       if (apartment.status === "AVAILABLE") {
+//         priceOfAvailableApartments =
+//           priceOfAvailableApartments + apartment.price;
+//       }
+//     }
+
+//     if (priceOfAvailableApartments > maxPriceOfAvailableApartments) {
+//       maxPriceOfAvailableApartments = priceOfAvailableApartments;
+//       mostExpensiveInvestment = investment;
+//     }
+//   }
+//   console.log(mostExpensiveInvestment);
+// };
+
+// loops();
+
+// - jest przynajmniej jedno mieszkanie dostępne (AVAILABLE),
+// - średnia cena dostępnych mieszkań przekracza 450 000 zł.
+
+// 1 znajdz inwestycje ktora ma jakikolwiek status available
+
+// const loops = () => {
+//   for (const investment of investments) {
+//     let totalPriceOfApartments = 0;
+//     let totalQtnOfApartments = 0;
+//     let averagePrice = 0;
+
+//     for (const apartment of investment.apartments) {
+//       if (apartment.status === "AVAILABLE") {
+//         totalPriceOfApartments = totalPriceOfApartments + apartment.price;
+//         totalQtnOfApartments = totalQtnOfApartments + 1;
+//       }
+//     }
+
+//     averagePrice = totalPriceOfApartments / totalQtnOfApartments;
+
+//     if (totalPriceOfApartments > 0 && averagePrice > 450000) {
+//       console.log(
+//         `${investment.name} - available: ${totalQtnOfApartments} - average price: ${averagePrice}`,
+//       );
+//     }
+//   }
+// };
+
+// loops();
+
+/* Znajdź najdroższe dostępne mieszkanie w całym portfolio, ale tylko w inwestycjach, w których średnia cena dostępnych mieszkań przekracza 450 000 zł.*/
+
+// loop over all apartmnets
+
+// mostExpensiveFlat  poza petla zmienna
+
+// const loops = () => {
+//   for (const investment of investments) {
+//     let totalPriceOfAvailableApartments = 0;
+//     let totalQtnOfAvialbleApartments = 0;
+//     let averagePriceOfAvaliableApartments = 0;
+//     let mostExpensiveApartment;
+
+//     for (const apartment of investment.apartments) {
+//       if (
+//         apartment.status === "AVAILABLE" &&
+//         (!mostExpensiveApartment ||
+//           apartment.price > mostExpensiveApartment.price)
+//       ) {
+//         mostExpensiveApartment = apartment;
+//       }
+//       if (apartment.status === "AVAILABLE") {
+//         totalPriceOfAvailableApartments =
+//           totalPriceOfAvailableApartments + apartment.price;
+//         totalQtnOfAvialbleApartments = totalQtnOfAvialbleApartments + 1;
+//       }
+//     }
+//     averagePriceOfAvaliableApartments =
+//       totalPriceOfAvailableApartments / totalQtnOfAvialbleApartments;
+
+//     if (averagePriceOfAvaliableApartments > 450000) {
+//       console.log(mostExpensiveApartment);
+//     }
+//   }
+// };
+
+// loops();
+
+const orders = [
+  {
+    id: 1,
+    customer: "Jan",
+    products: [
+      { name: "Laptop", price: 3500, quantity: 1 },
+      { name: "Mysz", price: 120, quantity: 2 },
+    ],
+    status: "COMPLETED",
+  },
+  {
+    id: 2,
+    customer: "Anna",
+    products: [
+      { name: "Monitor", price: 900, quantity: 2 },
+      { name: "Klawiatura", price: 250, quantity: 1 },
+    ],
+    status: "COMPLETED",
+  },
+  {
+    id: 3,
+    customer: "Piotr",
+    products: [
+      { name: "Laptop", price: 4200, quantity: 1 },
+      { name: "Podkładka", price: 50, quantity: 3 },
+    ],
+    status: "PENDING",
+  },
+  {
+    id: 4,
+    customer: "Kasia",
+    products: [
+      { name: "Telefon", price: 2800, quantity: 1 },
+      { name: "Słuchawki", price: 300, quantity: 2 },
+    ],
+    status: "COMPLETED",
+  },
+  {
+    id: 5,
+    customer: "Marek",
+    products: [
+      { name: "Monitor", price: 1100, quantity: 1 },
+      { name: "Laptop", price: 3800, quantity: 1 },
+    ],
+    status: "CANCELLED",
+  },
+];
+
+/* Napisz funkcję, która:
+1. Przechodzi przez wszystkie zamówienia.
+2. Bierze pod uwagę wyłącznie zamówienia ze statusem COMPLETED.
+3. Oblicza całkowitą wartość każdego zamówienia 
+4. Znajduje klienta, którego zamówienie miało największą wartość.
+5. Oblicza łączną wartość wszystkich zrealizowanych zamówień. */
+
+// loop over order, check status of order COMPLETED
 const loops = () => {
-  for (const investment of investments) {
-    let cheapestApartment = investment.apartments[0];
-    let mostExpensiveApartment = investment.apartments[0];
+  let mostExpensiveOrder = 0;
+  let sumOfAllOrders = 0;
+  let clientWhoSpentTheMost;
 
-    for (const apartment of investment.apartments) {
-      if (apartment.price < cheapestApartment.price) {
-        cheapestApartment = apartment;
+  for (const order of orders) {
+    let sum = 0;
+    if (order.status === "COMPLETED") {
+      for (const product of order.products) {
+        sum = sum + product.price * product.quantity;
       }
-
-      if (apartment.price > mostExpensiveApartment.price) {
-        mostExpensiveApartment = apartment;
+      sumOfAllOrders = sumOfAllOrders + sum;
+      if (sum > mostExpensiveOrder) {
+        mostExpensiveOrder = sum;
+        clientWhoSpentTheMost = order.customer;
       }
+      console.log(`calkowita wartosc zmaowineia: ${sum}`);
     }
-
-    console.log("Inwestycja:", investment.name);
-    console.log("Najtańsze:", cheapestApartment);
-    console.log("Najdroższe:", mostExpensiveApartment);
   }
+  console.log(
+    `najdrozsze zamowineie wynosi ${mostExpensiveOrder}, tyle wydal ${clientWhoSpentTheMost}`,
+  );
+  console.log(`wartosc wyszstkich zmaowine wynosi: ${sumOfAllOrders}`);
 };
 
 loops();
