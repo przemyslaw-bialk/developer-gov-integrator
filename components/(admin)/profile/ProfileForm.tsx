@@ -5,13 +5,13 @@ import {
 
 import ProfileFormHeader from "./ProfileFormHeader";
 import ProfileFormCompanyInfo from "./ProfileFormCompanyInfo";
-import ProfileFormContactInfo from "./ProfileFormContactInfo";
 import ProfileFormAddress from "./ProfileFormAddress";
-import ProfileFormProspectus from "./ProfileFormProspectus";
 import ProfileFormFooter from "./ProfileFormFooter";
 
 const ProfileForm = async () => {
   const user = await getUserProfileInfoAction();
+
+  if (!user) return;
 
   return (
     <form
@@ -20,9 +20,7 @@ const ProfileForm = async () => {
     >
       <ProfileFormHeader />
       <ProfileFormCompanyInfo user={user} />
-      <ProfileFormContactInfo user={user} />
       <ProfileFormAddress user={user} />
-      <ProfileFormProspectus user={user} />
       <ProfileFormFooter />
     </form>
   );

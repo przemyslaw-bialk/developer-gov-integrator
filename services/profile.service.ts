@@ -5,17 +5,15 @@ import { ProfileType } from "@/types/profile.types";
 export type ProfileData = {
   userId: string;
   developerName: string;
-  legalFormOfBusiness: string;
   krsNumber?: string;
   ceidgNumber?: string;
   vatNumber: string;
   regonNumber?: string;
-  phoneNumber: string;
-  email: string;
   developerCity?: string;
   developerPostalCode?: string;
   developerStreetName?: string;
   developerStreetNumber?: string;
+  developerApartmentNumber?: string;
   prospectusUrl?: string;
   developerProvince: string;
   developerCounty: string;

@@ -12,33 +12,9 @@ const profileSchema = new Schema(
       required: true,
       trim: true,
     },
-    legalFormOfBusiness: {
-      type: String,
-      required: true,
-    },
-    krsNumber: {
-      type: String,
-      trim: true,
-    },
-    ceidgNumber: {
-      type: String,
-      trim: true,
-    },
     vatNumber: {
       type: String,
       trim: true,
-      required: true,
-    },
-    regonNumber: {
-      type: String,
-      trim: true,
-    },
-    phoneNumber: {
-      type: String,
-      required: true,
-    },
-    email: {
-      type: String,
       required: true,
     },
     developerCity: {
@@ -51,6 +27,9 @@ const profileSchema = new Schema(
       type: String,
     },
     developerStreetNumber: {
+      type: String,
+    },
+    developerApartmentNumber: {
       type: String,
     },
     prospectusUrl: {

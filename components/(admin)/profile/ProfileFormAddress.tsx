@@ -4,23 +4,22 @@ import {
   labelClassProfile,
   sectionClassProfile,
 } from "./profileForm.styles";
+import CartTittle from "@/components/ui/CartTittle";
+import CartSubtTittle from "@/components/ui/CartSubTittle";
 
 type UserProps = {
-  user: ProfileType | null;
+  user: ProfileType;
 };
 
 const ProfileFormAddress = ({ user }: UserProps) => {
   return (
     <section className={sectionClassProfile}>
       <div className="mb-6 border-b border-border pb-5">
-        <h2 className="font-heading text-2xl font-semibold text-text">
-          Adres działalności
-        </h2>
-        <p className="mt-1 text-xs text-muted">
+        <CartTittle>Adres działalności</CartTittle>
+        <CartSubtTittle>
           Adres prowadzenia działalności gospodarczej
-        </p>
+        </CartSubtTittle>
       </div>
-
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="developerCity" className={labelClassProfile}>
@@ -36,7 +35,6 @@ const ProfileFormAddress = ({ user }: UserProps) => {
             className={inputClassProfile}
           />
         </div>
-
         <div>
           <label htmlFor="developerPostalCode" className={labelClassProfile}>
             Kod pocztowy *
@@ -51,22 +49,20 @@ const ProfileFormAddress = ({ user }: UserProps) => {
             className={inputClassProfile}
           />
         </div>
-
         <div>
           <label htmlFor="developerStreetName" className={labelClassProfile}>
-            Ulica *
+            Nazwa ulicy
           </label>
           <input
             id="developerStreetName"
             name="developerStreetName"
             type="text"
             required
-            placeholder="Nazwa ulicy"
+            placeholder="ul. Długa"
             defaultValue={user?.developerStreetName ?? ""}
             className={inputClassProfile}
           />
         </div>
-
         <div>
           <label htmlFor="developerStreetNumber" className={labelClassProfile}>
             Numer budynku *
@@ -76,12 +72,27 @@ const ProfileFormAddress = ({ user }: UserProps) => {
             name="developerStreetNumber"
             type="text"
             required
-            placeholder="Numer budynku"
+            placeholder="14"
             defaultValue={user?.developerStreetNumber ?? ""}
             className={inputClassProfile}
           />
         </div>
-
+        <div>
+          <label
+            htmlFor="developerApartmentNumber"
+            className={labelClassProfile}
+          >
+            Numer lokalu
+          </label>
+          <input
+            id="developerApartmentNumberr"
+            name="developerApartmentNumber"
+            type="text"
+            placeholder="2a - jeśli istnieje"
+            defaultValue={user?.developerApartmentNumber ?? "-"}
+            className={inputClassProfile}
+          />
+        </div>
         <div>
           <label htmlFor="developerProvince" className={labelClassProfile}>
             Województwo *
@@ -91,12 +102,11 @@ const ProfileFormAddress = ({ user }: UserProps) => {
             name="developerProvince"
             type="text"
             required
-            placeholder="Województwo"
+            placeholder="pomorskie"
             defaultValue={user?.developerProvince ?? ""}
             className={inputClassProfile}
           />
         </div>
-
         <div>
           <label htmlFor="developerCounty" className={labelClassProfile}>
             Powiat *
@@ -106,12 +116,11 @@ const ProfileFormAddress = ({ user }: UserProps) => {
             name="developerCounty"
             type="text"
             required
-            placeholder="Powiat"
+            placeholder="wejherowski"
             defaultValue={user?.developerCounty ?? ""}
             className={inputClassProfile}
           />
         </div>
-
         <div>
           <label htmlFor="developerMunicipality" className={labelClassProfile}>
             Gmina *
@@ -121,7 +130,7 @@ const ProfileFormAddress = ({ user }: UserProps) => {
             name="developerMunicipality"
             type="text"
             required
-            placeholder="Gmina"
+            placeholder="Wejherowo"
             defaultValue={user?.developerMunicipality ?? ""}
             className={inputClassProfile}
           />
